@@ -54,7 +54,7 @@ h2 {
     }
 
         .site-header h1 {
-            font-size: 4.5rem;
+            font-size: 4rem;
         }
 
         .site-header p {
@@ -123,7 +123,15 @@ main {
     border: 2px solid #6b5b95;
     border-radius: 14px;
     background-color: #f7f7f7;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
+
+    .card img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
 
 .feature-box {
     margin-top: 1.5rem;
@@ -174,25 +182,36 @@ main {
     gap: 1rem;
 }
 
-    .education-layout .education-image {
-        grid-column: 1;
-        justify-self: start;
-        width: 300px;
-        max-width: 100%;
-        height: auto;
-        object-fit: contain;
-    }
+.education-left {
+    grid-column: 1;
+    justify-self: start;
+}
 
-    .education-layout .education-details {
-        grid-column: 2;
-        text-align: center;
-    }
+.education-details {
+    grid-column: 2;
+    text-align: center;
+    min-width: 0;
+}
 
-    .education-layout .badge {
-        grid-column: 3;
-        justify-self: end;
-        margin-inline: 0;
-    }
+.education-right {
+    grid-column: 3;
+    justify-self: end;
+}
+
+.education-left img {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.education-right img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
 
 .contact-links {
     display: flex;
@@ -251,19 +270,34 @@ main {
         }
 
 @media (max-width: 600px) {
-    .site-nav {
-        gap: 0.75rem 1rem;
+    .education-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "left"
+            "details"
+            "right";
+        justify-items: center;
     }
 
-    main {
-        padding: 1.25rem;
+    .education-left {
+        grid-area: left;
+        justify-self: center;
     }
 
-    .education-layout .education-image {
-        width: 48px;
+    .education-details {
+        grid-area: details;
     }
 
-    .education-layout .badge {
+    .education-right {
+        grid-area: right;
+        justify-self: center;
+    }
+
+    .education-left img {
+        width: 120px;
+    }
+
+    .education-right img {
         width: 100px;
         height: 100px;
     }
