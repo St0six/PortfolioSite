@@ -16,6 +16,8 @@ h2 {
 
 .center {
     text-align: center;
+    display: block;
+    margin: auto;
 }
 
 .site-header {
